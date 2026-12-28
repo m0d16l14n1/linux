@@ -2411,6 +2411,9 @@ int ni_read_frame(struct ntfs_inode *ni, u64 frame_vbo, struct page **pages,
 			err = decompress_lzx_xpress(
 				sbi, Add2Ptr(resident_data(attr), vbo_data),
 				ondisk_size, frame_mem, unc_size, frame_size);
+			if (!err)
+				memset(frame_mem + unc_size, 0,
+				       frame_size - unc_size);
 			goto out1;
 		}
 		vbo_disk = vbo_data;
